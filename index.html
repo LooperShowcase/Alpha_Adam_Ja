@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixit</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Body and general styles */
+    body {
+      font-family: Georgia, serif;
+      background: linear-gradient(to bottom right, #4a90e2, #50c9c3, #dfe9f3);
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 45px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #002b5c;
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #002b5c;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background-color: #002b5c;
+      padding: 10px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      transition: background 0.3s, color 0.3s;
+      border-radius: 8px;
+      margin: 5px;
+    }
+
+    nav a:hover {
+      background-color: #50c9c3;
+      color: #002b5c;
+    }
+
+    nav a.active {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    #search-bar {
+      margin-left: 15px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    /* Search input */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    #searchInput {
+      width: 320px;
+      padding: 12px 15px;
+      font-size: 18px;
+      border: 2px solid #002b5c;
+      border-radius: 25px;
+      outline: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #searchInput:focus {
+      border-color: #50c9c3;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+
+    /* Cards */
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+
+    .card {
+      width: 260px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card-title {
+      font-weight: bold;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .computer-card { background: #2196f3; }
+    .phone-card { background: #4caf50; }
+    .issue-card { background: #9c27b0; }
+    .internet-card { background: #ff9800; }
+    .printer-card { background: #f44336; }
+    .game-card { background: #3f51b5; }
+    .car-card { background: linear-gradient(135deg, #ff7676, #ffb347); border: 2px solid #ff5e5e; }
+
+    /* AI Chat button and container */
+    #ai-chat-button {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      z-index: 1001;
+    }
+
+    #chat-container {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      width: 340px;
+      background: white;
+      color: black;
+      border-radius: 15px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      padding: 15px;
+      display: none;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      z-index: 1000;
+    }
+
+    #messages {
+      flex-grow: 1;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+      background: #f7f7f7;
+      margin-bottom: 10px;
+    }
+
+    #chat-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    #chat-form input {
+      flex-grow:1;
+      padding:10px 12px;
+      border:1px solid #ccc;
+      border-radius:20px;
+      font-size:14px;
+    }
+
+    #chat-form button {
+      background:black;
+      color:white;
+      border:none;
+      border-radius:20px;
+      padding:10px 15px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html" class="nav-link active">🏠 Home</a>
+    <a href="guides.html" class="nav-link">📘 Guides</a>
+    <a href="update.html" class="nav-link">🆕 Updates</a>
+    <a href="tools.html" class="nav-link">⚙️ Tools</a>
+    <a href="about.html" class="nav-link">👤 About Me</a>
+    <a href="contact.html" class="nav-link">💬 Contact</a>
+    <input type="text" id="search-bar" placeholder="Search..." />
+  </nav>
+
+  <h1>Fixit</h1>
+  <p>About the website: This website can help you fix anything you want!!</p>
+  <p>In this website you can fix tech problems</p>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search for a category..." />
+  </div>
+
+  <!-- Cards Container -->
+  <div class="container">
+    <div class="card computer-card" onclick="window.location.href='computer.html'">
+      <div class="card-title">🖥️ Computer</div>
+      <p>Computer problems.</p>
+    </div>
+    <div class="card phone-card" onclick="window.location.href='phone.html'">
+      <div class="card-title">📱 Phone</div>
+      <p>Phone problems.</p>
+    </div>
+    <div class="card issue-card" onclick="window.location.href='issue.html'">
+      <div class="card-title">❓ Other Issues</div>
+      <p>Click here for other problems.</p>
+    </div>
+    <div class="card internet-card" onclick="window.location.href='internet.html'">
+      <div class="card-title">🌐 Internet</div>
+      <p>Internet connection issues.</p>
+    </div>
+    <div class="card printer-card" onclick="window.location.href='printer.html'">
+      <div class="card-title">🖨️ Printer</div>
+      <p>Fix printing problems.</p>
+    </div>
+    <div class="card game-card" onclick="window.location.href='game.html'">
+      <div class="card-title">🎮 Games</div>
+      <p>Fix game issues.</p>
+    </div>
+    <div class="card car-card" onclick="window.location.href='car.html'">
+      <div class="card-title">🚗 Car</div>
+      <p>Click for car issues.</p>
+    </div>
+  </div>
+
+  <!-- Alpha AI Chat Button -->
+  <button id="ai-chat-button" title="Chat with Alpha AI">🤖</button>
+
+  <!-- Alpha AI Chat Box -->
+  <div id="chat-container">
+    <div style="font-weight:bold; font-size:18px; margin-bottom:10px;">Alpha AI</div>
+    <div id="messages"></div>
+    <form id="chat-form">
+      <input type="text" id="user-input" placeholder="Type your question..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Search functionality
+      const searchInput = document.getElementById('searchInput');
+      const cards = document.querySelectorAll('.container .card');
+
+      searchInput.addEventListener('input', () => {
+        const filter = searchInput.value.toLowerCase();
+        cards.forEach(card => {
+          const title = card.querySelector('.card-title').textContent.toLowerCase();
+          const desc = card.querySelector('p').textContent.toLowerCase();
+          card.style.display = title.includes(filter) || desc.includes(filter) ? 'block' : 'none';
+        });
+      });
+
+      // AI Chat
+      const chatBtn = document.getElementById('ai-chat-button');
+      const chatContainer = document.getElementById('chat-container');
+      const chatForm = document.getElementById('chat-form');
+      const userInput = document.getElementById('user-input');
+      const messages = document.getElementById('messages');
+
+      chatBtn.addEventListener('click', () => {
+        chatContainer.style.display = chatContainer.style.display === 'flex' ? 'none' : 'flex';
+        userInput.focus();
+      });
+
+      function addMessage(text, sender) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        div.style.margin = '8px 0';
+        div.style.padding = '10px 14px';
+        div.style.borderRadius = '15px';
+        div.style.maxWidth = '80%';
+        div.style.wordWrap = 'break-word';
+        div.style.whiteSpace = 'pre-wrap';
+        div.style.alignSelf = sender === 'user' ? 'flex-end' : 'flex-start';
+        if (sender === 'user') {
+          div.style.background = '#000';
+          div.style.color = '#fff';
+        } else {
+          div.style.background = '#e0e0e0';
+          div.style.color = '#000';
+        }
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      async function getAIResponse(prompt) {
+        try {
+          const res = await fetch("http://localhost:3000/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              messages: [
+                { role: "system", content: "You are Alpha AI, a helpful assistant that speaks Arabic and English fluently." },
+                { role: "user", content: prompt }
+              ]
+            })
+          });
+          const data = await res.json();
+          return data.choices?.[0]?.message?.content || "⚠️ No response from AI.";
+        } catch (err) {
+          console.error(err);
+          return "⚠️ Connection error.";
+        }
+      }
+
+      chatForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const text = userInput.value.trim();
+        if (!text) return;
+        addMessage(text, 'user');
+        userInput.value = '';
+        const reply = await getAIResponse(text);
+        addMessage(reply, 'bot');
+      });
+
+      userInput.addEventListener('keypress', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          chatForm.dispatchEvent(new Event('submit'));
+        }
+      });
+    });
+  </script>
+</body>
+</html>

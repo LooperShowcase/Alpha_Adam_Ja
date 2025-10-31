@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixit - Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 25px;
+      background: #f7f7f7;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .contact-container h1 {
+      color: #002b5c;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    button {
+      background: #002b5c;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #50c9c3;
+      color: #002b5c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html" class="nav-link">🏠 Home</a>
+    <a href="guides.html" class="nav-link">📘 Guides</a>
+    <a href="update.html" class="nav-link">🆕 Updates</a>
+    <a href="tools.html" class="nav-link">⚙️ Tools</a>
+    <a href="about.html" class="nav-link">👤 About Me</a>
+    <a href="contact.html" class="nav-link active">💬 Contact</a>
+    <input type="text" id="search-bar" placeholder="Search..." />
+  </nav>
+
+  <div class="contact-container">
+    <h1>Contact Me</h1>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <script>
+    function sendMessage(event) {
+      event.preventDefault();
+      alert("✅ Message sent! Thank you for contacting me.");
+      event.target.reset();
+    }
+  </script>
+
+</body>
+</html>

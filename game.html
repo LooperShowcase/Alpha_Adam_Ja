@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fi It | Game Problems & Solutions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎮 Fix It - Game Problems & Solutions</h1>
+    <p>Find the problem you’re facing and watch the solution on YouTube!</p>
+    <input type="text" id="search" placeholder="Search for a game problem..." />
+  </header>
+
+  <main>
+    <section class="problem-list">
+      <div class="problem">
+        <h2>Game not loading?</h2>
+        <p>Try clearing your cache or checking your internet connection.</p>
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">🎥 Watch Solution</a>
+      </div>
+
+      <div class="problem">
+        <h2>Game crashing after startup</h2>
+        <p>Update your graphics drivers or reinstall the game files.</p>
+        <a href="https://www.youtube.com/watch?v=3fumBcKC6RE" target="_blank">🎥 Watch Solution</a>
+      </div>
+
+      <div class="problem">
+        <h2>Lag or low FPS</h2>
+        <p>Lower your graphics settings or close background apps.</p>
+        <a href="https://www.youtube.com/watch?v=K5zJkBj3F40" target="_blank">🎥 Watch Solution</a>
+      </div>
+
+      <div class="problem">
+        <h2>Game not saving progress</h2>
+        <p>Check storage permissions or save folder access.</p>
+        <a href="https://www.youtube.com/watch?v=V-_O7nl0Ii0" target="_blank">🎥 Watch Solution</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Fi It | Fixing your favorite games 🕹️</p>
+  </footer>
+
+  <script>
+    // 🔍 Simple Search Function
+    const searchInput = document.getElementById('search');
+    const problems = document.querySelectorAll('.problem');
+
+    searchInput.addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      problems.forEach(problem => {
+        const text = problem.innerText.toLowerCase();
+        problem.style.display = text.includes(query) ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

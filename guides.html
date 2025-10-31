@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixit - Guides</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: #f0f4f8;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0 0 80px 0;
+    }
+
+    nav {
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 12px;
+      border-bottom: 2px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: #002b5c;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .nav-link.active {
+      color: #4caf50;
+    }
+
+    #search-bar {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #002b5c;
+      margin-top: 30px;
+    }
+
+    .guides-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f7f7f7;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .guide {
+      background: white;
+      border-left: 5px solid #4caf50;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .guide:hover {
+      transform: translateY(-3px);
+    }
+
+    .guide h3 {
+      color: #002b5c;
+      margin-bottom: 5px;
+    }
+
+    .guide p {
+      color: #444;
+      font-size: 16px;
+    }
+
+    .back-btn {
+      display: block;
+      width: fit-content;
+      margin: 30px auto;
+      background: #002b5c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .back-btn:hover {
+      background: #004b9b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="index (1).html " class="nav-link">🏠 Home</a>
+    <a href="guides.html" class="nav-link active">📘 Guides</a>
+    <a href="update.html" class="nav-link">🆕 Updates</a>
+    <a href="tools.html" class="nav-link">⚙️ Tools</a>
+    <a href="about.html" class="nav-link">👤 About Me</a>
+    <a href="contact.html" class="nav-link">💬 Contact</a>
+    <input type="text" id="search-bar" placeholder="Search..." />
+  </nav>
+
+  <h1>🧠 Helpful Fixit Guides</h1>
+
+  <div class="guides-container">
+    <div class="guide">
+      <h3>💻 Fixing a Slow Computer</h3>
+      <p>Learn how to clean up your computer, manage startup apps, and improve speed.</p>
+    </div>
+
+    <div class="guide">
+      <h3>📱 Phone Overheating</h3>
+      <p>Discover what causes overheating and how to keep your phone cool and fast.</p>
+    </div>
+
+    <div class="guide">
+      <h3>🌐 Wi-Fi Keeps Disconnecting</h3>
+      <p>Step-by-step tips to fix unstable Wi-Fi connections at home or work.</p>
+    </div>
+
+    <div class="guide">
+      <h3>🖨️ Printer Not Working</h3>
+      <p>Check connections, update drivers, and reset your printer the easy way.</p>
+    </div>
+
+    <div class="guide">
+      <h3>🚗 Car Won’t Start</h3>
+      <p>How to check your battery, ignition, and starter safely before calling a mechanic.</p>
+    </div>
+  </div>
+
+  <!-- Return Button -->
+  <a href="index.html" class="back-btn">⬅ Return to Home</a>
+
+</body>
+</html>

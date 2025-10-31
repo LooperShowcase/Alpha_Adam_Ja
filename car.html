@@ -1,0 +1,152 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Car Issues</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* Popup video modal */
+      .video-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+      }
+
+      .video-content {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 600px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        position: relative;
+      }
+
+      .video-content iframe {
+        width: 100%;
+        height: 340px;
+        border-radius: 8px;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        font-size: 22px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #333;
+      }
+
+      .close-btn:hover {
+        color: red;
+      }
+
+      /* Hover animation for cards */
+      .card {
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+
+    <h1>🚗 Common Car Issues</h1>
+    <p>Click an issue below to learn how to fix it (no music or intros).</p>
+
+    <div class="container">
+      <div class="card" onclick="openVideo('https://www.youtube.com/embed/Ci2xO9RpKq4')">
+        <h2>🔋 Dead Battery</h2>
+        <p>Learn how to safely jump-start your car.</p>
+      </div>
+
+      <div class="card" onclick="openVideo('https://www.youtube.com/embed/k1Feg5CbMp0')">
+        <h2>🛞 Flat Tire</h2>
+        <p>See how to replace a flat tire without special tools.</p>
+      </div>
+
+      <div class="card" onclick="openVideo('https://www.youtube.com/embed/9CQTRyTU6ik')">
+        <h2>🔥 Overheating Engine</h2>
+        <p>Steps to take when your car engine overheats.</p>
+      </div>
+
+      <div class="card" onclick="openVideo('https://www.youtube.com/embed/6T-rmhXUR8o')">
+        <h2>🛑 Brake Noise</h2>
+        <p>Fix squeaky brakes and understand what causes the noise.</p>
+      </div>
+
+      <div class="card" onclick="openVideo('https://www.youtube.com/embed/iFNchslS0ts')">
+        <h2>🔧 Check Engine Light</h2>
+        <p>How to diagnose and fix a check engine light easily.</p>
+      </div>
+    </div>
+
+    <a href="index.html"><button>← Back to Home</button></a>
+
+    <!-- Popup video modal -->
+    <div class="video-modal" id="videoModal">
+      <div class="video-content">
+        <span class="close-btn" onclick="closeVideo()">&times;</span>
+        <iframe id="videoFrame" src="" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <script>
+      function openVideo(url) {
+        const modal = document.getElementById('videoModal');
+        const frame = document.getElementById('videoFrame');
+        modal.style.display = 'flex';
+        frame.src = url + "?autoplay=1";
+      }
+
+      function closeVideo() {
+        const modal = document.getElementById('videoModal');
+        const frame = document.getElementById('videoFrame');
+        modal.style.display = 'none';
+        frame.src = ""; // stop video when closed
+      }
+
+      // Close modal if user clicks outside video
+      window.onclick = function(event) {
+        const modal = document.getElementById('videoModal');
+        if (event.target === modal) {
+          closeVideo();
+        }
+      };
+    </script>
+
+ <nav>
+    <a href="aboutme.html">About me</a>
+    <a href="computer.html">Computer</a>
+    <a href="phone.html">Phone</a>
+    <a href="car.html">Car</a>
+    <a href="internet.html">Internet</a>
+    <a href="printer.html">Printer</a>
+    <a href="games.html">Games</a>
+    <a href="updates.html">Updates</a>
+    <a href="index.html" class="active">Home</a>
+  </nav>
+
+
+
+
+
+
+
+  </body>
+
+
+  </html>

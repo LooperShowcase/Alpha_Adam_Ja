@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Internet Doctor - Fixit</title>
+  <style>
+    :root{
+      --bg1:#6dd5ed;
+      --bg2:#2193b0;
+      --card-bg: rgba(255,255,255,0.12);
+      --accent: #2193b0;
+      --white: #ffffff;
+      --muted: #eef6f8;
+    }
+    body{
+      margin:0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color: var(--white);
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      max-width:1000px;
+      margin:30px auto;
+      padding:20px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:18px;
+    }
+    header h1{
+      margin:6px 0;
+      font-size:2.4rem;
+      letter-spacing:1px;
+    }
+    header p{ margin:0; color:rgba(255,255,255,0.9); }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* main card */
+    .card{
+      background: rgba(255,255,255,0.06);
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      color:var(--white);
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .section-title h3{
+      margin:0;
+      font-size:1.15rem;
+      color:var(--white);
+    }
+    .doctor-badge{
+      background: linear-gradient(45deg,#5bd0d5,#4aa0d8);
+      color:#033a4a;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:700;
+      box-shadow:0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .steps{ display:flex; flex-direction:column; gap:10px; margin-top:10px;}
+    .step{
+      background: rgba(255,255,255,0.06);
+      padding:12px;
+      border-radius:10px;
+      border-left:4px solid rgba(255,255,255,0.12);
+    }
+    .step strong{ display:block; margin-bottom:6px; font-size:0.98rem; }
+    .step p{ margin:0; color:rgba(255,255,255,0.9); font-size:0.95rem; }
+
+    /* right column */
+    .panel{
+      background: var(--card-bg);
+      padding:14px;
+      border-radius:12px;
+    }
+    .status{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .dot{
+      width:14px; height:14px; border-radius:50%;
+      background: #ffcc00; box-shadow:0 3px 8px rgba(0,0,0,0.2);
+    }
+    .dot.online{ background:#3be06a; }
+    .dot.offline{ background:#ff5c5c; }
+
+    button.primary{
+      background: linear-gradient(90deg,#36d1dc,#5b86e5);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    }
+    button.ghost{
+      background: transparent;
+      color:var(--white);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .hint{ font-size:0.92rem; color:rgba(255,255,255,0.9); margin-top:8px;}
+
+    ul.checklist{ padding-left:18px; margin:10px 0; color:rgba(255,255,255,0.95); }
+    ul.checklist li{ margin:8px 0; font-size:0.95rem; }
+
+    /* small responsive */
+    @media (max-width:880px){
+      .grid{ grid-template-columns: 1fr; }
+      .wrap{ padding:12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="doctor-badge">Internet Doctor</div>
+      <h1>Internet Troubleshooting</h1>
+      <p>Fast diagnosis & step-by-step fixes for common connectivity problems.</p>
+    </header>
+
+    <div class="grid">
+      <!-- left: diagnosis + instructions -->
+      <main class="card">
+        <div class="section-title">
+          <h3>Quick Diagnosis</h3>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <strong>1. Check basic connection</strong>
+            <p>Is your device connected to Wi‑Fi or mobile data? Try toggling Wi‑Fi off and on.</p>
+          </div>
+
+          <div class="step">
+            <strong>2. Router check</strong>
+            <p>Is the router powered and with normal LEDs? Try restarting the router (unplug 10s → plug back).</p>
+          </div>
+
+          <div class="step">
+            <strong>3. Speed & latency</strong>
+            <p>Run a simple speed test or try loading a website. High latency reduces quality for streaming/games.</p>
+          </div>
+
+          <div class="step">
+            <strong>4. DNS / IP</strong>
+            <p>If sites don't load, try setting DNS to 1.1.1.1 or 8.8.8.8 in network settings.</p>
+          </div>
+
+          <div class="step">
+            <strong>5. ISP issues</strong>
+            <p>Sometimes outages occur. Check your ISP status page or contact support if multiple devices fail.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <h3 style="margin-bottom:8px;">Common fixes</h3>
+          <ul class="checklist">
+            <li>Restart device and router</li>
+            <li>Forget & reconnect to Wi‑Fi network</li>
+            <li>Try another DNS (Cloudflare 1.1.1.1 or Google 8.8.8.8)</li>
+            <li>Check for ISP outage in your area</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:16px;">
+          <h3 style="margin-bottom:8px;">Advanced tips</h3>
+          <p style="margin:0; color:rgba(255,255,255,0.95);">
+            For home networks: place the router centrally, reduce interference, update router firmware, or set a QoS rule for critical devices.
+          </p>
+        </div>
+      </main>
+
+      <!-- right: interactive panel -->
+      <aside class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:1.05rem;">Status Check</strong>
+            <div class="hint">Quick, local checks without advanced tools.</div>
+          </div>
+          <div id="online-dot" class="dot"></div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button id="btn-check" class="primary">Run Quick Check</button>
+          <button id="btn-ping" class="ghost">Ping Test</button>
+        </div>
+
+        <div id="check-results" style="margin-top:8px;color:#042; background:rgba(255,255,255,0.06); padding:10px; border-radius:8px;">
+          <strong style="color:var(--white);">Results:</strong>
+          <div id="results-text" style="margin-top:6px;color:rgba(255,255,255,0.95)">No checks run yet.</div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <strong style="display:block;margin-bottom:6px;">If still broken</strong>
+          <p style="margin:0;color:rgba(255,255,255,0.95)">Try these before contacting ISP:</p>
+          <ul style="margin-top:8px;color:rgba(255,255,255,0.95)">
+            <li>Test with another device (phone/laptop)</li>
+            <li>Connect device directly to router via Ethernet (if possible)</li>
+            <li>Factory-reboot router (last resort)</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:14px; display:flex;gap:8px;">
+          <a href="index.html" style="text-decoration:none;"><button class="ghost">← Back</button></a>
+          <button id="btn-report" class="primary" style="flex:1">Report Issue</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Interactive checks
+    const onlineDot = document.getElementById('online-dot');
+    const btnCheck = document.getElementById('btn-check');
+    const btnPing = document.getElementById('btn-ping');
+    const resultsText = document.getElementById('results-text');
+    const btnReport = document.getElementById('btn-report');
+
+    function setDotOnline(isOnline){
+      onlineDot.classList.remove('online','offline');
+      if(isOnline) onlineDot.classList.add('online');
+      else onlineDot.classList.add('offline');
+    }
+
+    // initial online state
+    setDotOnline(navigator.onLine);
+    resultsText.innerText = navigator.onLine ? 'Device reports: Online' : 'Device reports: Offline';
+
+    // Quick check: online state + try fetch a small resource (image)
+    btnCheck.addEventListener('click', async () => {
+      resultsText.innerText = 'Running quick checks...';
+      setDotOnline(navigator.onLine);
+
+      const online = navigator.onLine;
+      let reachable = false;
+      try {
+        // try loading a small public image (cache-busting)
+        const url = 'https://www.google.com/images/branding/product/1x/product_logo.png?_=' + Date.now();
+        const res = await fetch(url, { method: 'HEAD', cache: 'no-store' , mode: 'no-cors' });
+        // note: mode:no-cors + HEAD may not give status; we'll assume success if no error thrown
+        reachable = true;
+      } catch (err) {
+        reachable = false;
+      }
+
+      let txt = '';
+      if(!online){
+        txt = 'Your device is offline (navigator.onLine = false). Check Wi‑Fi or mobile data.';
+      } else if(online && !reachable){
+        txt = 'Device says online but external resources could not be fetched — possible DNS/ISP issue or restricted network.';
+      } else {
+        txt = 'Basic checks passed. You are online and external resources are reachable.';
+      }
+      resultsText.innerText = txt;
+      setDotOnline(online && reachable);
+    });
+
+    // "Ping" test (try load small image and measure time)
+    btnPing.addEventListener('click', async () => {
+      resultsText.innerText = 'Running ping test...';
+      const imgUrl = 'https://www.google.com/images/branding/product/1x/product_logo.png';
+      const start = performance.now();
+      try {
+        await fetch(imgUrl + '?_=' + Date.now(), { cache: 'no-store', mode: 'no-cors' });
+        const duration = Math.round(performance.now() - start);
+        resultsText.innerText = 'Ping-like test completed — approx. ' + duration + ' ms (browser-limited)';
+        setDotOnline(true);
+      } catch (err) {
+        resultsText.innerText = 'Ping test failed — resource could not be loaded.';
+        setDotOnline(false);
+      }
+    });
+
+    // Report issue button: opens mailto prefilled (simple)
+    btnReport.addEventListener('click', () => {
+      const subject = encodeURIComponent('Internet issue report');
+      const body = encodeURIComponent('I have an internet problem. Describe: \n\nDevice: \nLocation: \nSymptoms: \nSteps tried: \n');
+      window.location.href = `mailto:support@example.com?subject=${subject}&body=${body}`;
+    });
+
+    // Keep dot in sync when navigator changes
+    window.addEventListener('online',() => { setDotOnline(true); resultsText.innerText = 'Device reports: Online'; });
+    window.addEventListener('offline',() => { setDotOnline(false); resultsText.innerText = 'Device reports: Offline'; });
+  </script>
+</body>
+</html>

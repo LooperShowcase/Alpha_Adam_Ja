@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixit - Updates</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #002b5c;
+      padding: 10px 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      transition: background 0.3s, color 0.3s;
+      border-radius: 8px;
+      margin: 5px;
+    }
+
+    nav a:hover {
+      background-color: #50c9c3;
+      color: #002b5c;
+    }
+
+    nav a.active {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    #search-bar {
+      margin-left: 15px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    /* Updates styling */
+    .updates-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f7f7f7;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .update-item {
+      background: white;
+      border-left: 6px solid #4caf50;
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .update-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .update-date {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .update-title {
+      font-weight: bold;
+      font-size: 20px;
+      color: #002b5c;
+      margin-bottom: 6px;
+    }
+
+    .update-desc {
+      font-size: 16px;
+      color: #333;
+    }
+
+    h1 {
+      color: #002b5c;
+      text-align: center;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+ <nav>
+    <a href="aboutme.html">About me</a>
+    <a href="computer.html">Computer</a>
+    <a href="phone.html">Phone</a>
+    <a href="car.html">Car</a>
+    <a href="internet.html">Internet</a>
+    <a href="printer.html">Printer</a>
+    <a href="games.html">Games</a>
+    <a href="updates.html">Updates</a>
+    <a href="index.html" class="active">Home</a>
+  </nav>
+  
+  
+
+
+  <!-- Page Heading -->
+  <h1>📢 Latest Updates</h1>
+
+  <!-- Container for dynamic updates -->
+  <div class="updates-container" id="updates-list"></div>
+
+  <!-- Load dynamic updates -->
+  <script src="updates.js"></script>
+
+</body>
+</html>
